@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CDR</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        background-color: #f5f7fb;
+        color: #1e1e1e;
+        overflow-x: hidden;
+    }
+
+    header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: white;
+        color: #1e1e1e;
+        padding: 16px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        z-index: 999;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .logo img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .logo h1 {
+        font-size: 26px;
+        font-weight: 700;
+        color: #0072ff;
+        letter-spacing: 1px;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 30px;
+    }
+
+    nav ul li a {
+        text-decoration: none;
+        color: #1e1e1e;
+        font-weight: 500;
+        transition: 0.3s;
+        font-size: 15px;
+    }
+
+    nav ul li a:hover {
+        color: #0072ff;
+    }
+
+    /* Hero Section */
+    .hero {
+        height: 100vh;
+        background: linear-gradient(120deg, #0072ff 0%, #00c6ff 100%);
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 8%;
+    }
+
+    .hero-content {
+        max-width: 550px;
+    }
+
+    .hero-content h2 {
+        font-size: 58px;
+        line-height: 1.2;
+        margin-bottom: 20px;
+        font-weight: 700;
+    }
+
+    .hero-content p {
+        font-size: 17px;
+        line-height: 1.7;
+        margin-bottom: 35px;
+        color: rgba(255,255,255,0.9);
+    }
+
+    .hero-content button {
+        padding: 14px 40px;
+        border: none;
+        border-radius: 30px;
+        background-color: #fff;
+        color: #0072ff;
+        font-weight: 600;
+        font-size: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .hero-content button:hover {
+        background-color: #ffeb3b;
+        color: #1e1e1e;
+        transform: scale(1.05);
+    }
+
+    .hero img {
+        width: 480px;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    /* Categories */
+    .categories {
+        padding: 100px 8%;
+        background: #fff;
+        text-align: center;
+    }
+
+    .categories h2 {
+        font-size: 38px;
+        font-weight: 700;
+        color: #0072ff;
+        margin-bottom: 40px;
+    }
+
+    .category-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+    }
+
+    .category {
+        background: #f5f7fb;
+        padding: 60px 20px;
+        border-radius: 12px;
+        font-size: 18px;
+        font-weight: 600;
+        color: #1e1e1e;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .category:hover {
+        background: linear-gradient(120deg, #0072ff, #00c6ff);
+        color: white;
+        transform: translateY(-6px);
+    }
+
+    /* Products */
+    .products {
+        padding: 100px 8%;
+        background-color: #f5f7fb;
+        text-align: center;
+    }
+
+    .products h2 {
+        font-size: 38px;
+        color: #0072ff;
+        margin-bottom: 50px;
+    }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+        gap: 35px;
+    }
+
+    .product-card {
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        overflow: hidden;
+        transition: all 0.3s ease;
+        text-align: left;
+    }
+
+    .product-card:hover {
+        transform: translateY(-8px);
+    }
+
+    .product-card img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+    }
+
+    .product-card .info {
+        padding: 20px;
+    }
+
+    .product-card h3 {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: #1e1e1e;
+    }
+
+    .product-card p {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 10px;
+        line-height: 1.5;
+    }
+
+    .product-card .price {
+        font-size: 18px;
+        font-weight: 600;
+        color: #0072ff;
+        margin-bottom: 15px;
+    }
+
+    .product-card button {
+        background-color: #0072ff;
+        color: white;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .product-card button:hover {
+        background-color: #00c6ff;
+    }
+
+    /* Testimonials */
+    .testimonials {
+        padding: 100px 8%;
+        background: #fff;
+        text-align: center;
+    }
+
+    .testimonials h2 {
+        font-size: 36px;
+        color: #0072ff;
+        margin-bottom: 50px;
+    }
+
+    .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    }
+
+    .testimonial {
+        background: #f5f7fb;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .testimonial p {
+        font-size: 15px;
+        line-height: 1.8;
+        color: #444;
+        margin-bottom: 20px;
+    }
+
+    .testimonial strong {
+        color: #0072ff;
+        font-weight: 600;
+    }
+
+    /* Newsletter */
+    .newsletter {
+        padding: 100px 8%;
+        text-align: center;
+        background: linear-gradient(120deg, #0072ff, #00c6ff);
+        color: white;
+    }
+
+    .newsletter h2 {
+        font-size: 32px;
+        margin-bottom: 15px;
+    }
+
+    .newsletter p {
+        margin-bottom: 25px;
+        font-size: 16px;
+        color: rgba(255,255,255,0.9);
+    }
+
+    .newsletter input {
+        padding: 12px 20px;
+        border-radius: 30px;
+        border: none;
+        outline: none;
+        width: 300px;
+        margin-right: 10px;
+        font-size: 15px;
+    }
+
+    .newsletter button {
+        padding: 12px 30px;
+        border-radius: 30px;
+        border: none;
+        background-color: #ffeb3b;
+        color: #1e1e1e;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .newsletter button:hover {
+        background-color: #fff;
+        color: #0072ff;
+    }
+
+    /* About */
+    .about {
+        padding: 100px 8%;
+        background-color: #fff;
+        text-align: center;
+    }
+
+    .about h2 {
+        font-size: 36px;
+        color: #0072ff;
+        margin-bottom: 25px;
+    }
+
+    .about p {
+        max-width: 850px;
+        margin: 0 auto;
+        font-size: 16px;
+        line-height: 1.8;
+        color: #444;
+    }
+
+    /* Footer */
+    footer {
+        background-color: #0072ff;
+        color: white;
+        text-align: center;
+        padding: 40px 8%;
+        font-size: 15px;
+        margin-top: 50px;
+    }
+
+    footer a {
+        color: #ffeb3b;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    footer a:hover {
+        text-decoration: underline;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="images/CD Logo.png" alt="CDR Logo">
+        <h1>CDR</h1>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#products">Shop</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero" id="hero">
+    <div class="hero-content">
+        <h2>Shop Smarter. Live Better.</h2>
+        <p>Welcome to CDR — where innovation meets elegance. Discover premium products designed to elevate your everyday lifestyle.</p>
+        <button>Explore Now</button>
+    </div>
+    <img src="https://www.premierline.co.uk/wp-content/uploads/2020/02/shop-layout-desktop-stage-4-1200x900.jpeg" alt="Hero Product">
+</section>
+
+<section class="categories" id="categories">
+    <h2>Shop by Category</h2>
+    <div class="category-grid">
+        <div class="category">Fashion</div>
+        <div class="category">Electronics</div>
+        <div class="category">Home Decor</div>
+        <div class="category">Accessories</div>
+        <div class="category">Gadgets</div>
+        <div class="category">Beauty</div>
+    </div>
+</section>
+
+<section class="products" id="products">
+    <h2>Best Sellers</h2>
+    <div class="product-grid">
+        <div class="product-card">
+            <img src="https://istarmax.com/wp-content/uploads/2024/04/Starmax-Product-Range-Summer-2024-2.png" alt="Smart Watch">
+            <div class="info">
+                <h3>Smart Watch</h3>
+                <p>Track your fitness goals and stay connected on the go.</p>
+                <div class="price">$129.99</div>
+                <button>Add to Cart</button>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" alt="Headphones">
+            <div class="info">
+                <h3>Wireless Headphones</h3>
+                <p>Experience studio-quality sound with zero wires.</p>
+                <div class="price">$59.99</div>
+                <button>Add to Cart</button>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="https://hips.hearstapps.com/hmg-prod/images/index-1607024401.png?crop=0.6666666666666666xw:1xh;center,top&resize=1200:*" alt="Sneakers">
+            <div class="info">
+                <h3>Classic Sneakers</h3>
+                <p>Designed for style, built for comfort.</p>
+                <div class="price">$89.99</div>
+                <button>Add to Cart</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="testimonials">
+    <h2>What Customers Say</h2>
+    <div class="testimonial-grid">
+        <div class="testimonial">
+            <p>"CDR delivers quality and class every single time. I’ve never had a better shopping experience."</p>
+            <strong>- Sarah M.</strong>
+        </div>
+        <div class="testimonial">
+            <p>"The products are premium and the service is outstanding. 10/10 for CDR!"</p>
+            <strong>- Daniel K.</strong>
+        </div>
+        <div class="testimonial">
+            <p>"Fast delivery, excellent support, and beautiful designs. Highly recommended!"</p>
+            <strong>- Naomi A.</strong>
+        </div>
+    </div>
+</section>
+
+<section class="newsletter">
+    <h2>Join Our Newsletter</h2>
+    <p>Get early access to new arrivals, discounts, and insider updates.</p>
+    <input type="email" placeholder="Enter your email">
+    <button>Subscribe</button>
+</section>
+
+<section class="about" id="about">
+    <h2>About CDR</h2>
+    <p>At <strong>CDR</strong>, we merge creativity with craftsmanship. From fashion to technology, every product we design reflects precision, passion, and modern aesthetics. We aim to bring elegance, convenience, and innovation to your everyday life.</p>
+</section>
+
+<footer id="contact">
+    <p>&copy; 2025 <strong>CDR</strong>. All Rights Reserved.</p>
+    <p>Follow us on <a href="#">Instagram</a> | <a href="#">Facebook</a> | <a href="#">Twitter</a></p>
+</footer>
+
+</body>
+</html>
